@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26 Years of Forever — Happy 26th Anniversary, Maa &amp; Papa</title>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes, Plus Jakarta Sans & Noto Serif Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS for responsive utility layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger for cinema-grade choreographed animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Canvas Confetti for subtle gold-petal celebration bursts -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <!-- =====================================================================
+       SECTION 1: css/style.css
+       (When splitting into folders, extract this <style> block to css/style.css)
+       ===================================================================== -->
+  <style>
+    :root {
+      --bg-midnight: #0F0A0D;
+      --bg-obsidian: #171115;
+      --bg-card: #1D151A;
+      --gold-champagne: #D4AF37;
+      --gold-bright: #F1D37A;
+      --gold-marigold: #F3E5AB;
+      --gold-muted: rgba(212, 175, 55, 0.28);
+      --gold-hairline: rgba(212, 175, 55, 0.18);
+      --crimson-royal: #8B1E24;
+      --crimson-deep: #4A0D12;
+      --ivory-silk: #FAF6F0;
+      --ivory-muted: rgba(250, 246, 240, 0.72);
+      --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-hindi: 'Noto Serif Devanagari', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-midnight);
+      color: var(--ivory-silk);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-midnight);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--crimson-royal), var(--gold-champagne));
+      border-radius: 999px;
+    }
+
+    /* Typography Helpers */
+    .font-cinzel { font-family: var(--font-display); }
+    .font-cormorant { font-family: var(--font-editorial); }
+    .font-script { font-family: var(--font-script); }
+    .font-hindi { font-family: var(--font-hindi); }
+    .font-jakarta { font-family: var(--font-body); }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 45%, #AA821C 80%, #F3E5AB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtle Banarasi Brocade Texture Overlay */
+    .brocade-pattern {
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 75% 75%, rgba(139, 30, 36, 0.06) 1.5px, transparent 1.5px);
+      background-size: 36px 36px;
+    }
+
+    /* Navigation Glass Bar */
+    .nav-glass {
+      background: rgba(15, 10, 13, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+
+    /* Hero Ken Burns Animation */
+    @keyframes kenBurnsSlow {
+      0% {
+        transform: scale(1.0) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+      }
+      100% {
+        transform: scale(1.0) translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-ken-burns {
+      animation: kenBurnsSlow 28s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Ornate Double Hairline Frame */
+    .ornate-frame {
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .ornate-frame::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      pointer-events: none;
+    }
+
+    /* Corner Flourishes */
+    .corner-ornament {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    /* Timeline Luxury Styling */
+    .timeline-line {
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--gold-champagne) 15%,
+        var(--crimson-royal) 50%,
+        var(--gold-champagne) 85%,
+        transparent 100%
+      );
+    }
+
+    .timeline-card {
+      background: linear-gradient(145deg, rgba(29, 21, 26, 0.92), rgba(15, 10, 13, 0.96));
+      border: 1px solid var(--gold-hairline);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    #chapters .milestone-item .timeline-card {
+      background: linear-gradient(145deg, rgba(29, 21, 26, 0.35), rgba(15, 10, 13, 0.25));
+      backdrop-filter: blur(2px);
+    }
+    .timeline-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 28px 70px -12px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Gallery Filter Bar & Animated Underline */
+    .filter-tab {
+      position: relative;
+      color: var(--ivory-muted);
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+    .filter-tab:hover,
+    .filter-tab.active {
+      color: var(--gold-marigold);
+    }
+    #filter-underline {
+      position: absolute;
+      bottom: -2px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), var(--gold-marigold), transparent);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 999px;
+    }
+
+    /* Uneven Editorial Masonry Grid (Zero Layout Shift) */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.35rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid { column-count: 2; }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid { column-count: 3; }
+    }
+    @media (min-width: 1400px) {
+      .masonry-grid { column-count: 4; }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.35rem;
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .masonry-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8), 0 0 24px rgba(212, 175, 55, 0.14);
+    }
+
+    .masonry-media-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(145deg, #1E1318 0%, #120B0F 100%);
+    }
+
+    .masonry-media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .masonry-item:hover .masonry-media-wrap img {
+      transform: scale(1.06);
+    }
+
+    /* Gold Shimmer Skeleton while lazy-loading */
+    @keyframes shimmerGold {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #171115 25%, #261B21 50%, #171115 75%);
+      background-size: 200% 100%;
+      animation: shimmerGold 2.2s infinite linear;
+    }
+
+    /* Heirloom Fallback Portrait Canvas when local files haven't been dropped in yet */
+    .heirloom-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(139, 30, 36, 0.35), transparent 70%),
+        linear-gradient(160deg, #1F1419 0%, #0F0A0D 100%);
+      border: 1px inset rgba(212, 175, 55, 0.22);
+    }
+
+    /* Video Play Pulse Badge */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .video-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 1px solid var(--gold-champagne);
+      animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Floating Vinyl Music Player */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: spinVinyl 7s linear infinite;
+    }
+    .vinyl-paused {
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    @keyframes waveBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+    .sound-bar {
+      width: 2.5px;
+      height: 4px;
+      background: var(--gold-champagne);
+      border-radius: 999px;
+    }
+    .playing .sound-bar:nth-child(1) { animation: waveBounce 0.85s ease-in-out infinite 0.0s; }
+    .playing .sound-bar:nth-child(2) { animation: waveBounce 0.65s ease-in-out infinite 0.2s; }
+    .playing .sound-bar:nth-child(3) { animation: waveBounce 0.95s ease-in-out infinite 0.35s; }
+    .playing .sound-bar:nth-child(4) { animation: waveBounce 0.75s ease-in-out infinite 0.15s; }
+
+    /* Fullscreen Cinema Lightbox */
+    #cinema-lightbox {
+      background: rgba(9, 6, 8, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: opacity 0.38s ease, visibility 0.38s ease;
+    }
+    #cinema-lightbox.hidden-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #cinema-lightbox.visible-modal {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out !important;
+    }
+
+    /* Tribute Card Styling */
+    .tribute-card {
+      background: linear-gradient(165deg, rgba(28, 20, 25, 0.88), rgba(15, 10, 13, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: border-color 0.35s ease, transform 0.35s ease;
+    }
+    .tribute-card:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      transform: translateY(-3px);
+    }
+
+    /* Gold Input Fields */
+    .luxury-input {
+      background: rgba(15, 10, 13, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--ivory-silk);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .luxury-input:focus {
+      outline: none;
+      border-color: var(--gold-champagne);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Dashboard Slide View Transitions & Top Nav Active Underline */
+    .dashboard-nav-link {
+      position: relative;
+      color: rgba(250, 246, 240, 0.75);
+      transition: color 0.3s ease;
+    }
+    .dashboard-nav-link:hover,
+    .dashboard-nav-link.active {
+      color: #F3E5AB;
+    }
+    .dashboard-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #D4AF37, #F3E5AB, transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dashboard-nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .slide-view {
+      display: none;
+      opacity: 0;
+    }
+    .slide-view.active-view {
+      display: block;
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="brocade-pattern selection:bg-[#8B1E24] selection:text-[#F3E5AB]">
+
+  <!-- =====================================================================
+       FIXED LUXURY GLASS DASHBOARD NAVBAR (OPENS EACH DEDICATED SLIDE)
+       ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 nav-glass transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Left: Monogram Crest & Title -->
+      <a href="#home" data-route="home" class="nav-route-trigger flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#D4AF37]/60 flex items-center justify-center bg-[#171115] group-hover:border-[#F3E5AB] transition-colors shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+          <span class="font-cinzel text-xs sm:text-sm font-bold text-gold-gradient tracking-wider">26</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-cinzel text-xs sm:text-sm tracking-[0.18em] text-[#FAF6F0] uppercase">Maa &amp; Papa — 26 Years</span>
+          <span class="font-cormorant italic text-xs text-[#D4AF37]/90 hidden sm:inline">Digital Keepsake Dashboard</span>
+        </div>
+      </a>
+
+      <!-- Center / Right: Dedicated Slide Navigation Links (Desktop) -->
+      <nav aria-label="Keepsake Slides Navigation" class="hidden md:flex items-center gap-7 text-[11px] tracking-[0.17em] uppercase font-cinzel">
+        <a href="#home" data-route="home" class="nav-route-trigger dashboard-nav-link active py-2">Home &amp; Story</a>
+        <a href="#maa-papa" data-route="maa-papa" class="nav-route-trigger dashboard-nav-link py-2">Maa &amp; Papa</a>
+        <a href="#kumkum" data-route="kumkum" class="nav-route-trigger dashboard-nav-link py-2">Kumkum (Sister)</a>
+        <a href="#videos" data-route="videos" class="nav-route-trigger dashboard-nav-link py-2 flex items-center gap-1.5">
+          <span>Videos</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37]"></span>
+        </a>
+      </nav>
+
+      <!-- Right Actions: Shower Petals + Mobile Drawer Toggle -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="celebrate-btn" type="button" class="px-3.5 sm:px-4 py-2 rounded-full border border-[#D4AF37]/50 bg-[#8B1E24]/35 hover:bg-[#8B1E24]/65 text-[#F3E5AB] font-cinzel text-[10px] sm:text-xs tracking-[0.16em] uppercase transition-all flex items-center gap-1.5 shadow-lg cursor-pointer">
+          <span class="hidden sm:inline">Shower Petals</span>
+          <span class="sm:hidden">Celebrate</span>
+          <svg class="w-3.5 h-3.5 text-[#D4AF37]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.8 8.8L22 9.5L16.5 14.3L18.2 21.5L12 17.7L5.8 21.5L7.5 14.3L2 9.5L9.2 8.8L12 2Z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open Slide Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-[#D4AF37]/40 bg-[#171115]/90 text-[#F3E5AB] hover:border-[#D4AF37] transition-colors cursor-pointer">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 6l12 12M6 18L18 6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Collapsible Slide Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-[#D4AF37]/20 bg-[#0F0A0D]/95 backdrop-blur-2xl px-4 py-5">
+      <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-cinzel text-xs tracking-[0.18em] uppercase">
+        <a href="#home" data-route="home" class="nav-route-trigger mobile-nav-item active flex items-center justify-between px-4 py-3 rounded-xl border border-[#D4AF37]/25 bg-[#171115]/80 text-[#F3E5AB]">
+          <span>Home &amp; Story</span>
+          <span class="text-[10px] text-[#D4AF37]">Overview</span>
+        </a>
+        <a href="#maa-papa" data-route="maa-papa" class="nav-route-trigger mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl border border-[#D4AF37]/15 bg-[#171115]/50 text-[#FAF6F0]/85 hover:border-[#D4AF37]/40">
+          <span>01. Maa &amp; Papa</span>
+          <span class="text-[10px] text-[#D4AF37]">15 Photos</span>
+        </a>
+        <a href="#kumkum" data-route="kumkum" class="nav-route-trigger mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl border border-[#D4AF37]/15 bg-[#171115]/50 text-[#FAF6F0]/85 hover:border-[#D4AF37]/40">
+          <span>02. Kumkum (Sister)</span>
+          <span class="text-[10px] text-[#D4AF37]">10 Photos</span>
+        </a>
+        <a href="#videos" data-route="videos" class="nav-route-trigger mobile-nav-item flex items-center justify-between px-4 py-3 rounded-xl border border-[#8B1E24]/60 bg-[#8B1E24]/25 text-[#F3E5AB]">
+          <span>03. Videos</span>
+          <span class="text-[10px] text-[#F3E5AB]">6 Films</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 0: HOME & STORY (#home)
+       Contains: Full-Viewport Hero, 3 Dedicated Slide Cards,
+       26 Chapters Timeline, and Interactive Family Wishes Wall
+       ===================================================================== -->
+  <main id="view-home" class="slide-view active-view">
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-24 pb-16 px-4 sm:px-8">
+      <!-- Featured Portrait Background with Ken Burns Effect (P1279574.jpg with fallback) -->
+      <div class="absolute inset-0 z-0 overflow-hidden bg-[#0F0A0D]">
+        <img
+          id="hero-portrait"
+          src="Assests/MaaPapa/10.JPG"
+          alt="Maa and Papa — 26 Years of Grace and Devotion"
+          style="object-position: center 22%;"
+          class="w-full h-full object-cover hero-ken-burns opacity-100"
+          onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='assets/photos/hero.jpg';}else{this.style.display='none';document.getElementById('hero-fallback-art').classList.remove('hidden');}"
+        />
+
+        <!-- Regal Banarasi Silk & Mandala Art Fallback -->
+        <div id="hero-fallback-art" class="hidden absolute inset-0 hero-ken-burns" style="background: radial-gradient(circle at 50% 42%, rgba(139, 30, 36, 0.42) 0%, rgba(23, 17, 21, 0.92) 62%, #0F0A0D 100%);">
+          <svg class="w-full h-full opacity-20" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="mandalaGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.7" />
+                <stop offset="60%" stop-color="#8B1E24" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#0F0A0D" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="600" cy="400" r="340" fill="none" stroke="url(#mandalaGlow)" stroke-width="1.5" stroke-dasharray="6 6" />
+            <circle cx="600" cy="400" r="270" fill="none" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1" />
+            <circle cx="600" cy="400" r="200" fill="none" stroke="#D4AF37" stroke-opacity="0.25" stroke-width="0.75" stroke-dasharray="3 9" />
+            <polygon points="600,110 890,400 600,690 310,400" fill="none" stroke="#D4AF37" stroke-opacity="0.2" stroke-width="1" />
+            <polygon points="600,150 850,400 600,650 350,400" fill="none" stroke="#D4AF37" stroke-opacity="0.15" stroke-width="1" transform="rotate(45 600 400)" />
+          </svg>
+        </div>
+
+        <!-- Deep Midnight Velvet Radial Vignette -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(15,10,13,0.08)_0%,rgba(15,10,13,0.58)_68%,#0F0A0D_100%)]"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0F0A0D]/40 via-transparent to-[#0F0A0D]/90"></div>
+      </div>
+
+      <!-- Floating Gold Dust Canvas -->
+      <canvas id="gold-dust-canvas" class="absolute inset-0 z-10 pointer-events-none w-full h-full"></canvas>
+
+      <!-- Ornate Gold Hairline Border Container -->
+      <div class="relative z-20 w-full max-w-5xl mx-auto ornate-frame rounded-2xl px-6 py-12 sm:px-14 sm:py-16 md:py-20 text-center bg-[#0F0A0D]/40 backdrop-blur-[3px] shadow-2xl">
+        <!-- Corner Gold Filigree Ornaments -->
+        <svg class="corner-ornament top-3 left-3 text-[#D4AF37]" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 30V6C2 3.79086 3.79086 2 6 2H30M7 25V9C7 7.89543 7.89543 7 9 7H25" />
+        </svg>
+        <svg class="corner-ornament top-3 right-3 text-[#D4AF37] rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 30V6C2 3.79086 3.79086 2 6 2H30M7 25V9C7 7.89543 7.89543 7 9 7H25" />
+        </svg>
+        <svg class="corner-ornament bottom-3 right-3 text-[#D4AF37] rotate-180" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 30V6C2 3.79086 3.79086 2 6 2H30M7 25V9C7 7.89543 7.89543 7 9 7H25" />
+        </svg>
+        <svg class="corner-ornament bottom-3 left-3 text-[#D4AF37] -rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 30V6C2 3.79086 3.79086 2 6 2H30M7 25V9C7 7.89543 7.89543 7 9 7H25" />
+        </svg>
+
+        <!-- Custom Gold Monogram Crest ("26") -->
+        <div class="hero-stagger mx-auto mb-6 sm:mb-8 w-24 h-24 sm:w-28 sm:h-28 relative flex items-center justify-center">
+          <svg class="w-full h-full text-[#D4AF37] drop-shadow-[0_0_18px_rgba(212,175,55,0.35)]" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" />
+            <circle cx="60" cy="60" r="47" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="60" cy="60" r="41" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.7" />
+            <path d="M60 4L63 10L60 16L57 10Z" fill="#F3E5AB" />
+            <path d="M60 104L63 110L60 116L57 110Z" fill="#F3E5AB" />
+            <path d="M4 60L10 57L16 60L10 63Z" fill="#F3E5AB" />
+            <path d="M104 60L110 57L116 60L110 63Z" fill="#F3E5AB" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient tracking-wider leading-none">26</span>
+            <span class="font-cinzel text-[8px] sm:text-[9px] tracking-[0.28em] text-[#F3E5AB]/80 uppercase mt-1">Years</span>
+          </div>
+        </div>
+
+        <!-- Kicker -->
+        <p class="hero-stagger font-cinzel text-[11px] sm:text-xs md:text-sm tracking-[0.34em] uppercase text-[#F3E5AB] mb-4 sm:mb-5">
+          Twenty-Six Years of Grace &amp; Devotion
+        </p>
+
+        <!-- Main Editorial Headline -->
+        <h1 class="hero-stagger font-cormorant font-normal text-4xl sm:text-6xl md:text-7xl leading-[1.08] tracking-tight text-[#FAF6F0] mb-3">
+          Happy 26<sup>th</sup> Anniversary,
+        </h1>
+        <div class="hero-stagger font-script text-5xl sm:text-7xl md:text-8xl text-gold-gradient py-1 mb-6 sm:mb-8 drop-shadow-[0_4px_24px_rgba(212,175,55,0.22)]">
+          Maa &amp; Papa
+        </div>
+
+        <!-- Gold Filigree Divider -->
+        <div class="hero-stagger flex items-center justify-center gap-4 mb-6 sm:mb-8">
+          <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-[#D4AF37]"></span>
+          <svg class="w-4 h-4 text-[#D4AF37]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C13.5 7 17 10.5 22 12C17 13.5 13.5 17 12 22C10.5 17 7 13.5 2 12C7 10.5 10.5 7 12 2Z" />
+          </svg>
+          <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-[#D4AF37]"></span>
+        </div>
+
+        <!-- Poetic Quotation in Hindi -->
+        <p class="hero-stagger max-w-2xl mx-auto font-hindi text-base sm:text-xl text-[#FAF6F0]/90 leading-relaxed mb-9">
+          “साथ बिताए नौ हजार चार सौ नब्बे दिन—प्रार्थनाओं, निःस्वार्थ त्याग, अनगिनत मुस्कानों और उस अटूट प्रेम की कहानी, जिसने हमारी पूरी दुनिया संवारी है।”
+        </p>
+
+        <!-- Hero CTA Buttons: Open Slide 01 (Maa & Papa) or Videos -->
+        <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#maa-papa" data-route="maa-papa" class="nav-route-trigger w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-[#8B1E24] via-[#A3242B] to-[#8B1E24] border border-[#D4AF37]/60 text-[#FAF6F0] font-cinzel text-xs tracking-[0.22em] uppercase hover:shadow-[0_0_28px_rgba(212,175,55,0.3)] transition-all">
+            Begin Slide 01: Maa &amp; Papa
+          </a>
+          <a href="#videos" data-route="videos" class="nav-route-trigger w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#171115]/80 border border-[#D4AF37]/35 text-[#F3E5AB] font-cinzel text-xs tracking-[0.22em] uppercase hover:border-[#D4AF37] transition-all">
+            Watch Anniversary Videos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE DEDICATED SLIDE DIRECTORY CARDS -->
+    <section class="py-20 px-4 sm:px-8 bg-[#0F0A0D] border-t border-[#D4AF37]/15">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal-section">
+          <span class="font-cinzel text-xs tracking-[0.32em] uppercase text-[#D4AF37] block mb-3">Curated Keepsake Chapters</span>
+          <h2 class="font-cormorant text-4xl sm:text-5xl font-normal text-[#FAF6F0] mb-3">
+            Three Dedicated <span class="italic text-[#F3E5AB]">Family Slides</span>
+          </h2>
+          <p class="font-jakarta text-sm text-[#FAF6F0]/70">
+            Select any slide below or from the top dashboard navbar to explore individual photo galleries and cinema reels.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Slide 01 Card -->
+          <a href="#maa-papa" data-route="maa-papa" class="nav-route-trigger timeline-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-cinzel text-[11px] tracking-[0.24em] text-[#D4AF37] uppercase">Slide 01 / 03</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#8B1E24]/35 border border-[#D4AF37]/30 font-cinzel text-[10px] text-[#F3E5AB]">15 Photos</span>
+              </div>
+              <h3 class="font-cormorant text-3xl text-[#FAF6F0] group-hover:text-[#F3E5AB] transition-colors mb-2">Maa &amp; Papa</h3>
+              <p class="font-jakarta text-xs sm:text-sm text-[#FAF6F0]/70 leading-relaxed mb-6">
+                Twenty-six years of togetherness—wedding vows, festive portraits, and timeless moments side by side.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 font-cinzel text-xs tracking-[0.2em] text-[#D4AF37] uppercase">
+              <span>Open Slide</span>
+              <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- Slide 02 Card -->
+          <a href="#kumkum" data-route="kumkum" class="nav-route-trigger timeline-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-cinzel text-[11px] tracking-[0.24em] text-[#D4AF37] uppercase">Slide 02 / 03</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#8B1E24]/35 border border-[#D4AF37]/30 font-cinzel text-[10px] text-[#F3E5AB]">10 Photos</span>
+              </div>
+              <h3 class="font-cormorant text-3xl text-[#FAF6F0] group-hover:text-[#F3E5AB] transition-colors mb-2">Kumkum (Sister)</h3>
+              <p class="font-jakarta text-xs sm:text-sm text-[#FAF6F0]/70 leading-relaxed mb-6">
+                Radiant smiles, cherished family celebrations, and treasured moments of our beloved Kumkum.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 font-cinzel text-xs tracking-[0.2em] text-[#D4AF37] uppercase">
+              <span>Open Slide</span>
+              <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+            </div>
+          </a>
+
+          <!-- Slide 03 Card -->
+          <a href="#videos" data-route="videos" class="nav-route-trigger timeline-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between group border-[#D4AF37]/45">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-cinzel text-[11px] tracking-[0.24em] text-[#F3E5AB] uppercase">Slide 03 / 03</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#8B1E24] border border-[#F3E5AB]/40 font-cinzel text-[10px] text-[#F3E5AB]">6 Videos</span>
+              </div>
+              <h3 class="font-cormorant text-3xl text-gold-gradient font-semibold mb-2">Videos &amp; Cinema</h3>
+              <p class="font-jakarta text-xs sm:text-sm text-[#FAF6F0]/75 leading-relaxed mb-6">
+                Motion keepsakes, archival wedding reels, and family video tributes in our theater showcase.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 font-cinzel text-xs tracking-[0.2em] text-[#F3E5AB] uppercase">
+              <span>Enter Cinema</span>
+              <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MILESTONE STORY ("26 CHAPTERS OF LOVE") -->
+    <section id="chapters" class="relative overflow-hidden py-24 sm:py-32 px-4 sm:px-8 bg-[#171115] border-t border-b border-[#D4AF37]/15">
+      <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+        <div class="grid w-full max-w-[760px] grid-cols-2 gap-3 sm:gap-5 px-4">
+          <div class="col-span-2 mx-auto aspect-square w-1/2 overflow-hidden rounded-lg border-4 border-[#D4AF37]/60 shadow-2xl">
+            <img src="Assests/MaaPapa/1.jpg" alt="" class="h-full w-full object-cover opacity-80" />
+          </div>
+          <div class="aspect-square overflow-hidden rounded-lg border-4 border-[#D4AF37]/60 shadow-2xl">
+            <img src="Assests/Kumkum/12.jpeg" alt="" class="h-full w-full object-cover opacity-100" />
+          </div>
+          <div class="aspect-square overflow-hidden rounded-lg border-4 border-[#D4AF37]/60 shadow-2xl">
+            <img src="Assests/Kumkum/1.jpeg" alt="" class="h-full w-full object-cover opacity-100" />
+          </div>
+          <div class="aspect-square overflow-hidden rounded-lg border-4 border-[#D4AF37]/60 shadow-2xl">
+            <img src="Assests/MaaPapa/7.JPG" alt="" class="h-full w-full object-cover opacity-100" />
+          </div>
+          <div class="aspect-square overflow-hidden rounded-lg border-4 border-[#D4AF37]/60 shadow-2xl">
+            <img src="Assests/Kumkum/17.jpeg" alt="" class="h-full w-full object-cover opacity-100" />
+          </div>
+        </div>
+      </div>
+      <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#171115]/45 via-[#171115]/25 to-[#171115]/55" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 sm:mb-24 reveal-section">
+          <span class="font-cinzel text-xs tracking-[0.32em] uppercase text-[#D4AF37] block mb-3">A Chronicle in Gold &amp; Crimson</span>
+          <h2 class="font-cormorant text-4xl sm:text-5xl md:text-6xl font-normal text-[#FAF6F0] mb-5">
+            26 Chapters of <span class="italic text-[#F3E5AB]">Unwavering Love</span>
+          </h2>
+          <p class="font-jakarta text-sm sm:text-base text-[#FAF6F0]/70 leading-relaxed">
+            From sacred wedding vows at the turn of the millennium to twenty-six years of standing side by side through every season of life.
+          </p>
+        </div>
+
+        <div class="relative">
+          <div class="timeline-line absolute left-4 md:left-1/2 top-0 bottom-0 w-[1.5px] -translate-x-1/2"></div>
+
+          <div class="space-y-12 sm:space-y-16">
+            <div class="milestone-item relative flex flex-col md:flex-row items-start md:items-center justify-between pl-12 md:pl-0">
+              <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#0F0A0D] border-2 border-[#D4AF37] flex items-center justify-center z-10 shadow-[0_0_15px_rgba(212,175,55,0.6)]">
+                <div class="w-2 h-2 rounded-full bg-[#F3E5AB]"></div>
+              </div>
+              <div class="w-full md:w-[45%] md:text-right md:pr-10">
+                <div class="timeline-card rounded-2xl p-6 sm:p-8">
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#8B1E24]/35 border border-[#D4AF37]/30 font-cinzel text-[11px] tracking-[0.22em] text-[#F3E5AB] uppercase mb-3">
+                    Chapter I • Year 2000
+                  </span>
+                  <h3 class="font-cormorant text-2xl sm:text-3xl text-[#FAF6F0] mb-3">The Sacred Beginning</h3>
+                  <p class="font-jakarta text-sm text-[#FAF6F0]/75 leading-relaxed">
+                    Wrapped in crimson Banarasi silk and fragrant marigold garlands, two families became one. With seven sacred vows around the ceremonial fire, you began a journey anchored in respect, patience, and quiet devotion.
+                  </p>
+                </div>
+              </div>
+              <div class="hidden md:block md:w-[45%]"></div>
+            </div>
+
+            <div class="milestone-item relative flex flex-col md:flex-row items-start md:items-center justify-between pl-12 md:pl-0">
+              <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#0F0A0D] border-2 border-[#D4AF37] flex items-center justify-center z-10 shadow-[0_0_15px_rgba(212,175,55,0.6)]">
+                <div class="w-2 h-2 rounded-full bg-[#F3E5AB]"></div>
+              </div>
+              <div class="hidden md:block md:w-[45%]"></div>
+              <div class="w-full md:w-[45%] md:pl-10">
+                <div class="timeline-card rounded-2xl p-6 sm:p-8">
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#8B1E24]/35 border border-[#D4AF37]/30 font-cinzel text-[11px] tracking-[0.22em] text-[#F3E5AB] uppercase mb-3">
+                    Chapter II • 2001 — 2015
+                  </span>
+                  <h3 class="font-cormorant text-2xl sm:text-3xl text-[#FAF6F0] mb-3">Building Our Sanctuary</h3>
+                  <p class="font-jakarta text-sm text-[#FAF6F0]/75 leading-relaxed">
+                    Brick by brick, dream by dream, you turned four walls into our safest sanctuary. Every festival morning, every late-night study session, and every shared cup of evening chai carried the warmth of your selfless care.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="milestone-item relative flex flex-col md:flex-row items-start md:items-center justify-between pl-12 md:pl-0">
+              <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#0F0A0D] border-2 border-[#D4AF37] flex items-center justify-center z-10 shadow-[0_0_15px_rgba(212,175,55,0.6)]">
+                <div class="w-2 h-2 rounded-full bg-[#F3E5AB]"></div>
+              </div>
+              <div class="w-full md:w-[45%] md:text-right md:pr-10">
+                <div class="timeline-card rounded-2xl p-6 sm:p-8">
+                  <span class="inline-block px-3 py-1 rounded-full bg-[#8B1E24]/35 border border-[#D4AF37]/30 font-cinzel text-[11px] tracking-[0.22em] text-[#F3E5AB] uppercase mb-3">
+                    Chapter III • The 25th Milestone
+                  </span>
+                  <h3 class="font-cormorant text-2xl sm:text-3xl text-[#FAF6F0] mb-3">Silver Jubilee Reflections</h3>
+                  <p class="font-jakarta text-sm text-[#FAF6F0]/75 leading-relaxed">
+                    A quarter-century of standing tall together. Looking back at twenty-five years of grace, resilience, and unconditional love showed us what true partnership looks like when tested by time and celebrated by family.
+                  </p>
+                </div>
+              </div>
+              <div class="hidden md:block md:w-[45%]"></div>
+            </div>
+
+            <div class="milestone-item relative flex flex-col md:flex-row items-start md:items-center justify-between pl-12 md:pl-0">
+              <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[#8B1E24] border-2 border-[#F3E5AB] flex items-center justify-center z-10 shadow-[0_0_22px_rgba(243,229,171,0.85)]">
+                <div class="w-2.5 h-2.5 rounded-full bg-[#F3E5AB]"></div>
+              </div>
+              <div class="hidden md:block md:w-[45%]"></div>
+              <div class="w-full md:w-[45%] md:pl-10">
+                <div class="timeline-card rounded-2xl p-6 sm:p-8 border-[#D4AF37]/45">
+                  <span class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-[#8B1E24] to-[#5E1217] border border-[#D4AF37]/50 font-cinzel text-[11px] tracking-[0.22em] text-[#F3E5AB] uppercase mb-3">
+                    Chapter IV • Year 2026 &amp; Forever
+                  </span>
+                  <h3 class="font-cormorant text-2xl sm:text-3xl text-gold-gradient font-semibold mb-3">26 Years &amp; Beyond</h3>
+                  <p class="font-jakarta text-sm text-[#FAF6F0]/80 leading-relaxed">
+                    Today we celebrate twenty-six golden years of your togetherness—and look forward to decades more of health, pilgrimages, laughter, and watching your legacy bloom across generations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FAMILY WISHES & TRIBUTE WALL -->
+    <section id="blessings" class="relative py-24 sm:py-32 px-4 sm:px-8 bg-[#0F0A0D]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal-section">
+          <span class="font-cinzel text-xs tracking-[0.32em] uppercase text-[#D4AF37] block mb-3">Words From the Heart</span>
+          <h2 class="font-cormorant text-4xl sm:text-5xl md:text-6xl font-normal text-[#FAF6F0] mb-4">
+            Family Blessings &amp; <span class="italic text-[#F3E5AB]">Tributes</span>
+          </h2>
+          <p class="font-jakarta text-sm sm:text-base text-[#FAF6F0]/70">
+            Leave a personal anniversary note, prayer, or favorite memory to be preserved on Maa &amp; Papa’s keepsake wall.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 ornate-frame rounded-2xl p-6 sm:p-8 bg-[#171115]/90 shadow-2xl">
+            <h3 class="font-cormorant text-2xl sm:text-3xl text-[#F3E5AB] mb-2">Write a Blessing for Maa &amp; Papa</h3>
+            <p class="font-jakarta text-xs text-[#FAF6F0]/65 mb-6">Your message will appear immediately on the tribute wall.</p>
+
+            <form id="blessing-form" class="space-y-4">
+              <div>
+                <label for="sender-name" class="block font-cinzel text-[11px] tracking-[0.18em] uppercase text-[#D4AF37] mb-2">Your Name</label>
+                <input id="sender-name" type="text" required maxlength="60" placeholder="e.g., Aditya, Kumkum, Chacha & Chachi" class="luxury-input w-full rounded-xl px-4 py-3 text-sm" />
+              </div>
+
+              <div>
+                <label for="sender-relation" class="block font-cinzel text-[11px] tracking-[0.18em] uppercase text-[#D4AF37] mb-2">Relation / City</label>
+                <input id="sender-relation" type="text" maxlength="60" placeholder="e.g., With endless love from your children" class="luxury-input w-full rounded-xl px-4 py-3 text-sm" />
+              </div>
+
+              <div>
+                <label for="sender-message" class="block font-cinzel text-[11px] tracking-[0.18em] uppercase text-[#D4AF37] mb-2">Anniversary Blessing</label>
+                <textarea id="sender-message" rows="4" required maxlength="500" placeholder="Write your heartfelt anniversary wish..." class="luxury-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#8B1E24] via-[#A6262E] to-[#8B1E24] border border-[#D4AF37]/65 font-cinzel text-xs tracking-[0.22em] uppercase text-[#FAF6F0] hover:shadow-[0_0_25px_rgba(212,175,55,0.3)] transition-all cursor-pointer">
+                Post Blessing to Wall
+              </button>
+            </form>
+
+            <div id="blessing-toast" class="hidden mt-4 p-3 rounded-xl bg-[#8B1E24]/30 border border-[#D4AF37]/40 text-center font-cormorant italic text-base text-[#F3E5AB]">
+              Your blessing has been woven into Maa &amp; Papa’s keepsake wall.
+            </div>
+          </div>
+
+          <div id="tribute-wall" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER KEEPSAKE -->
+    <footer class="relative py-16 sm:py-20 px-4 sm:px-8 bg-[#171115] border-t border-[#D4AF37]/20 text-center">
+      <div class="max-w-3xl mx-auto flex flex-col items-center">
+        <div class="w-16 h-16 rounded-full border border-[#D4AF37]/45 flex items-center justify-center mb-6 bg-[#0F0A0D] shadow-[0_0_24px_rgba(212,175,55,0.14)]">
+          <span class="font-cinzel text-xl font-semibold text-gold-gradient">26</span>
+        </div>
+        <p class="font-script text-3xl sm:text-4xl text-[#F3E5AB] mb-3">Maa &amp; Papa</p>
+        <div class="flex items-center justify-center gap-3 mb-5">
+          <span class="h-[1px] w-12 bg-[#D4AF37]/40"></span>
+          <span class="text-[#D4AF37] text-xs">✦</span>
+          <span class="h-[1px] w-12 bg-[#D4AF37]/40"></span>
+        </div>
+        <p class="font-hindi text-base sm:text-lg text-[#FAF6F0]/90 mb-2">
+          “माँ और पापा के लिए अनंत प्रेम से संजोया गया — साथ बिताए 26 वर्षों का उत्सव।”
+        </p>
+        <p class="font-cinzel text-[10px] tracking-[0.28em] uppercase text-[#D4AF37]/65">
+          2000 — 2026 • Heirloom Digital Keepsake
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       DEDICATED SLIDE STAGE (#maa-papa, #kumkum, #videos)
+       Renders whichever slide the user clicks in the top dashboard navbar!
+       ===================================================================== -->
+  <section id="view-slide-stage" class="slide-view min-h-screen pt-28 sm:pt-32 pb-24 px-4 sm:px-8 bg-[#0F0A0D]">
+    <div class="max-w-7xl mx-auto">
+      <!-- Slide Header Banner -->
+      <div class="ornate-frame rounded-2xl p-7 sm:p-12 mb-12 bg-gradient-to-br from-[#1A1116] via-[#130C10] to-[#0F0A0D] text-center relative overflow-hidden shadow-2xl">
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#8B1E24]/35 border border-[#D4AF37]/40 mb-4">
+          <span id="slide-badge-number" class="font-cinzel text-[11px] tracking-[0.26em] uppercase text-[#F3E5AB]">SLIDE 01 / 03</span>
+          <span class="text-[#D4AF37]">•</span>
+          <span id="slide-badge-count" class="font-cinzel text-[11px] tracking-[0.2em] uppercase text-[#D4AF37]">15 Keepsakes</span>
+        </div>
+
+        <h1 id="slide-main-title" class="font-cormorant text-4xl sm:text-6xl md:text-7xl font-normal text-[#FAF6F0] mb-3">
+          Maa &amp; Papa
+        </h1>
+        <p id="slide-script-subtitle" class="font-script text-3xl sm:text-5xl text-gold-gradient mb-4">
+          Twenty-Six Years of Togetherness
+        </p>
+        <p id="slide-description" class="max-w-2xl mx-auto font-jakarta text-xs sm:text-sm text-[#FAF6F0]/75 leading-relaxed mb-5">
+          Portraits and cherished milestones of Maa and Papa standing side by side through twenty-six years of grace.
+        </p>
+
+        <!-- VS Code Folder Hint Pill -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#0F0A0D]/85 border border-[#D4AF37]/25 text-[11px] font-jakarta text-[#FAF6F0]/70">
+          <span class="text-[#D4AF37] font-cinzel uppercase tracking-wider">VS Code Folder Path:</span>
+          <code id="slide-folder-hint" class="text-[#F3E5AB]">assets/photos/maa-papa-01.jpg → maa-papa-15.jpg</code>
+        </div>
+      </div>
+
+      <!-- Dedicated Masonry Gallery for Active Slide -->
+      <div id="slide-masonry-grid" class="masonry-grid" aria-live="polite"></div>
+
+      <!-- Bottom Sequential Slide Navigation (Previous Slide / Home & Story / Next Slide) -->
+      <div class="mt-16 pt-10 border-t border-[#D4AF37]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <button id="prev-slide-btn" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#171115] border border-[#D4AF37]/40 hover:border-[#F3E5AB] text-[#F3E5AB] font-cinzel text-xs tracking-[0.2em] uppercase transition-all flex items-center justify-center gap-3 cursor-pointer">
+          <span>←</span>
+          <span id="prev-slide-label">Previous Slide</span>
+        </button>
+
+        <a href="#home" data-route="home" class="nav-route-trigger px-6 py-3 rounded-full border border-[#D4AF37]/25 text-[#FAF6F0]/75 hover:text-[#F3E5AB] font-cinzel text-[11px] tracking-[0.22em] uppercase transition-colors">
+          Back to Home &amp; Story
+        </a>
+
+        <button id="next-slide-btn" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gradient-to-r from-[#8B1E24] to-[#6B151A] border border-[#D4AF37]/60 hover:shadow-[0_0_24px_rgba(212,175,55,0.28)] text-[#FAF6F0] font-cinzel text-xs tracking-[0.2em] uppercase transition-all flex items-center justify-center gap-3 cursor-pointer">
+          <span id="next-slide-label">Next Slide</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       AMBIENT BACKGROUND MUSIC PLAYER (FLOATING GLASS PILL)
+       Plays assets/audio/anniversary-theme.mp3 if present, or seamless
+       warm royal tanpura/santoor harmonic ambient pad fallback!
+       ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <audio id="bg-music-audio" src="Assests/Audio/Song.mpeg" loop preload="none"></audio>
+
+    <button
+      id="music-toggle-btn"
+      type="button"
+      aria-label="Toggle Ambient Anniversary Music"
+      class="group flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-[#171115]/85 backdrop-blur-xl border border-[#D4AF37]/45 shadow-[0_12px_36px_rgba(0,0,0,0.75)] hover:border-[#F3E5AB] transition-all cursor-pointer"
+    >
+      <!-- Spinning Gold Vinyl Disc -->
+      <div id="vinyl-disc" class="vinyl-paused relative w-9 h-9 rounded-full bg-gradient-to-tr from-[#0F0A0D] via-[#2B1D24] to-[#0F0A0D] border border-[#D4AF37]/70 flex items-center justify-center shadow-inner">
+        <div class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#F3E5AB] to-[#D4AF37] flex items-center justify-center">
+          <div class="w-1 h-1 rounded-full bg-[#0F0A0D]"></div>
+        </div>
+      </div>
+
+      <!-- Label & Equalizer -->
+      <div class="text-left">
+        <div class="font-cinzel text-[10px] tracking-[0.2em] uppercase text-[#F3E5AB] leading-tight">
+          <span id="music-status-label">Play Theme</span>
+        </div>
+        <div class="font-cormorant italic text-xs text-[#FAF6F0]/70 leading-tight">
+          26th Serenades
+        </div>
+      </div>
+
+      <!-- Gold Soundwave Bars -->
+      <div id="soundwave-bars" class="flex items-end gap-[2.5px] h-4 ml-1">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       FULLSCREEN CINEMA LIGHTBOX MODAL (HIGH-RES ZOOM, VIDEO, SWIPE & KEYS)
+       ===================================================================== -->
+  <div id="cinema-lightbox" class="fixed inset-0 z-50 hidden-modal flex flex-col justify-between p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Memory Lightbox">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between text-[#FAF6F0] z-20">
+      <div class="flex items-center gap-3">
+        <span id="lb-counter" class="font-cinzel text-xs tracking-[0.22em] text-[#D4AF37] uppercase">01 / 55</span>
+        <span class="text-[#D4AF37]/40">|</span>
+        <span id="lb-category" class="font-cinzel text-[11px] tracking-[0.2em] text-[#F3E5AB]/85 uppercase">Royal Portraits</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Zoom Button (Images Only) -->
+        <button id="lb-zoom-btn" type="button" title="Toggle Zoom" class="p-2.5 rounded-full bg-[#171115]/90 border border-[#D4AF37]/35 text-[#F3E5AB] hover:border-[#D4AF37] transition-colors cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+          </svg>
+        </button>
+
+        <!-- Close Button -->
+        <button id="lb-close-btn" type="button" title="Close (Esc)" class="p-2.5 rounded-full bg-[#8B1E24]/60 border border-[#D4AF37]/50 text-[#FAF6F0] hover:bg-[#8B1E24] transition-colors cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Media Stage -->
+    <div id="lb-stage" class="relative flex-1 flex items-center justify-center my-4 overflow-hidden select-none">
+      <!-- Prev Button -->
+      <button id="lb-prev-btn" type="button" aria-label="Previous Memory" class="absolute left-1 sm:left-4 z-20 p-3 sm:p-4 rounded-full bg-[#171115]/85 border border-[#D4AF37]/40 text-[#F3E5AB] hover:border-[#D4AF37] hover:scale-105 transition-all cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <!-- Media Container -->
+      <div id="lb-media-container" class="relative max-w-5xl max-h-[70vh] w-full h-full flex items-center justify-center">
+        <!-- Dynamically injected image, video, or heirloom plate -->
+      </div>
+
+      <!-- Next Button -->
+      <button id="lb-next-btn" type="button" aria-label="Next Memory" class="absolute right-1 sm:right-4 z-20 p-3 sm:p-4 rounded-full bg-[#171115]/85 border border-[#D4AF37]/40 text-[#F3E5AB] hover:border-[#D4AF37] hover:scale-105 transition-all cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Caption Bar -->
+    <div class="max-w-3xl mx-auto text-center z-20 px-4">
+      <div class="font-cinzel text-[11px] tracking-[0.24em] uppercase text-[#D4AF37] mb-1" id="lb-chapter">Year 2000</div>
+      <h3 id="lb-title" class="font-cormorant text-2xl sm:text-3xl text-[#FAF6F0] mb-1">Sacred Vows in Banarasi Crimson</h3>
+      <p id="lb-caption" class="font-jakarta text-xs sm:text-sm text-[#FAF6F0]/75 leading-relaxed">
+        The moment two souls promised a lifetime of devotion.
+      </p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SECTION 2: js/media-data.js
+       (Pre-configured for VS Code: Drop your photos & videos into assets/)
+       ===================================================================== -->
+  <script>
+    /**
+     * SLIDE METADATA & VS CODE FOLDER MAPPING
+     * -----------------------------------------------------------------------
+     * Each top navbar link opens one of these 3 dedicated slides:
+     * 1. 'maa-papa' -> assets/photos/maa-papa-01.jpg ... maa-papa-15.jpg
+     * 2. 'kumkum'   -> assets/photos/kumkum-01.jpg   ... kumkum-10.jpg
+     * 3. 'videos'   -> assets/videos/video-01.mp4    ... video-06.mp4
+     */
+    const SLIDE_CONFIG = {
+      'maa-papa': {
+        order: 1,
+        title: 'Maa & Papa',
+        scriptSubtitle: 'Twenty-Six Years of Forever Together',
+        description: 'Sacred vows, shared laughter, festive elegance, and twenty-six golden years of walking hand in hand.',
+        folderHint: 'Assests/MaaPapa/1.jpg  to  Assests/MaaPapa/25.jpg (4.JPG not present)'
+      },
+      'kumkum': {
+        order: 2,
+        title: 'Kumkum (Sister)',
+        scriptSubtitle: 'Grace, Joy & Sisterhood',
+        description: 'Celebrating our beloved Kumkum—radiant smiles, festive celebrations, and treasured family memories.',
+        folderHint: 'Assests/Kumkum/1.jpeg  to  Assests/Kumkum/16.JPG'
+      },
+      'videos': {
+        order: 3,
+        title: 'Videos & Cinema Reels',
+        scriptSubtitle: 'Memories in Motion',
+        description: 'Click any video reel below to launch the full-screen anniversary theater experience.',
+        folderHint: 'assets/videos/video-01.mp4  to  assets/videos/video-06.mp4'
+      }
+    };
+
+    const ROUTE_SEQUENCE = ['home', 'maa-papa', 'kumkum', 'videos'];
+    const ROUTE_LABELS = {
+      'home': 'Home & Story',
+      'maa-papa': 'Maa & Papa',
+      'kumkum': 'Kumkum (Sister)',
+      'videos': 'Videos'
+    };
+
+    const MEDIA_ARCHIVE = [
+      // ===================================================================
+      // SLIDE 01: MAA & PAPA TOGETHER (24 available photos from Assests/MaaPapa)
+      // ===================================================================
+      { id: 1, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/1.jpg', category: 'Maa & Papa', chapter: 'Year 2000 • Sacred Vows', title: 'Banarasi Crimson & Eternal Vows', aspect: 'aspect-[3/4]', caption: 'Wrapped in ancestral gold and crimson silk, stepping into forever together.' },
+      { id: 2, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/2.JPG', category: 'Maa & Papa', chapter: 'Year 2000 • Varmala', title: 'The Garland of Promise', aspect: 'aspect-[4/3]', caption: 'A shy smile exchanged amidst showers of rose petals and blessings.' },
+      { id: 3, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/3.JPG', category: 'Maa & Papa', chapter: 'Year 2001 • Griha Pravesh', title: 'Stepping Into Our First Home', aspect: 'aspect-[4/5]', caption: 'Threshold lamps lit with hope as you began building our sanctuary.' },
+      { id: 4, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/5.JPG', category: 'Maa & Papa', chapter: 'Year 2004 • Festive Portrait', title: 'Grace in Gold & Velvet', aspect: 'aspect-[3/4]', caption: 'An evening portrait capturing timeless poise and effortless partnership.' },
+      { id: 5, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/6.JPG', category: 'Maa & Papa', chapter: 'Year 2007 • Mountain Escape', title: 'Above the Morning Mist', aspect: 'aspect-[1/1]', caption: 'Walking hand in hand through pine-scented mountain trails.' },
+      { id: 6, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/7.JPG', category: 'Maa & Papa', chapter: 'Year 2010 • 10th Anniversary', title: 'A Decade of Devotion', aspect: 'aspect-[4/3]', caption: 'Ten years down, and your eyes still light up the exact same way.' },
+      { id: 7, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/8.JPG', category: 'Maa & Papa', chapter: 'Year 2013 • Unscripted Joy', title: 'Caught Mid-Laugh', aspect: 'aspect-[3/4]', caption: 'Pure, unguarded happiness shared between best friends.' },
+      { id: 8, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/9.JPG', category: 'Maa & Papa', chapter: 'Year 2015 • 15th Milestone', title: 'Crystal Anniversary Toast', aspect: 'aspect-[4/5]', caption: 'Fifteen years of turning ordinary days into cherished memories.' },
+      { id: 9, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/10.JPG', category: 'Maa & Papa', chapter: 'Year 2017 • Evening Ghat', title: 'Golden Hour by the River', aspect: 'aspect-[4/3]', caption: 'Watching temple lamps float gently across the evening water.' },
+      { id: 10, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/11.JPG', category: 'Maa & Papa', chapter: 'Year 2020 • 20th Anniversary', title: 'Twenty Years of Grace', aspect: 'aspect-[3/4]', caption: 'Two decades of unwavering strength, patience, and devotion.' },
+      { id: 11, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/12.JPG', category: 'Maa & Papa', chapter: 'Year 2022 • Royal Heritage', title: 'Regal Serenity', aspect: 'aspect-[1/1]', caption: 'A portrait of calm strength and enduring romance.' },
+      { id: 12, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/13.JPG', category: 'Maa & Papa', chapter: 'Year 2024 • Shared Glance', title: 'A Look That Says Everything', aspect: 'aspect-[4/3]', caption: 'After 24 years, a single glance still speaks volumes.' },
+      { id: 13, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/14.JPG', category: 'Maa & Papa', chapter: 'Year 2025 • Silver Jubilee', title: '25th Silver Jubilee Portrait', aspect: 'aspect-[3/4]', caption: 'A quarter century of love, crowned in silver and gold.' },
+      { id: 14, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/15.JPG', category: 'Maa & Papa', chapter: 'Year 2026 • 26th Edition', title: 'Twenty-Six Years of Forever', aspect: 'aspect-[4/5]', caption: 'Celebrating 26 glorious years of partnership and grace.' },
+      { id: 15, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/16.JPG', category: 'Maa & Papa', chapter: 'Year 2026 • Eternal Vow', title: 'Here’s to Forever, Maa & Papa', aspect: 'aspect-[4/3]', caption: 'Twenty-six years down, an eternity of love ahead.' },
+      { id: 16, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/17.JPG', category: 'Maa & Papa', chapter: 'Maa & Papa • Portrait', title: 'A Cherished Togetherness', aspect: 'aspect-[3/4]', caption: 'A treasured portrait of Maa and Papa sharing a beautiful moment.' },
+      { id: 17, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/18.JPG', category: 'Maa & Papa', chapter: 'Maa & Papa • Memories', title: 'Love Through the Years', aspect: 'aspect-[4/5]', caption: 'A warm memory celebrating a lifetime of shared moments.' },
+      { id: 18, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/19.JPG', category: 'Maa & Papa', chapter: 'Maa & Papa • Memories', title: 'Golden Moments Together', aspect: 'aspect-[4/3]', caption: 'Smiles and stories gathered across the years.' },
+      { id: 19, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/20.JPG', category: 'Maa & Papa', chapter: 'Maa & Papa • Memories', title: 'Side by Side', aspect: 'aspect-[3/4]', caption: 'Twenty-six years of walking, laughing, and loving side by side.' },
+      { id: 20, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/21.jpg', category: 'Maa & Papa', chapter: 'Maa & Papa • Portrait', title: 'Grace in Every Glance', aspect: 'aspect-[1/1]', caption: 'A timeless portrait filled with affection and grace.' },
+      { id: 21, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/22.jpg', category: 'Maa & Papa', chapter: 'Maa & Papa • Celebrations', title: 'Forever in Celebration', aspect: 'aspect-[4/3]', caption: 'Celebrating every milestone with love and gratitude.' },
+      { id: 22, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/23.jpg', category: 'Maa & Papa', chapter: 'Maa & Papa • Memories', title: 'The Beauty of Partnership', aspect: 'aspect-[4/5]', caption: 'A cherished moment from Maa and Papa’s remarkable journey.' },
+      { id: 23, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/24.jpg', category: 'Maa & Papa', chapter: 'Maa & Papa • Legacy', title: 'A Legacy of Love', aspect: 'aspect-[3/4]', caption: 'A family legacy strengthened by devotion and togetherness.' },
+      { id: 24, slide: 'maa-papa', type: 'image', src: 'Assests/MaaPapa/25.jpg', category: 'Maa & Papa', chapter: 'Maa & Papa • Forever', title: 'An Eternity of Togetherness', aspect: 'aspect-[4/3]', caption: 'The final frame in this chapter, and only one of countless memories still to come.' },
+
+      // ===================================================================
+      // SLIDE 02: KUMKUM (SISTER) (16 Photos: 1.jpeg .. 16.JPG)
+      // ===================================================================
+      { id: 41, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/1.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Portrait', title: 'Radiant Smile & Grace', aspect: 'aspect-[3/4]', caption: 'Bringing brightness and laughter to every family gathering.' },
+      { id: 42, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/2.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Festive Finery', title: 'Celebration in Silk & Gold', aspect: 'aspect-[4/5]', caption: 'Dressed in festive elegance during family celebrations.' },
+      { id: 43, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/3.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Candid Joy', title: 'Unscripted Laughter', aspect: 'aspect-[4/3]', caption: 'A candid moment capturing Kumkum’s infectious energy.' },
+      { id: 44, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/4.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Family Bond', title: 'Cherished Sisterhood', aspect: 'aspect-[3/4]', caption: 'Always standing with warmth, care, and affection.' },
+      { id: 45, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/5.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Diwali Lights', title: 'Festival of Diyas', aspect: 'aspect-[1/1]', caption: 'Illuminating the home with joy and festive spirit.' },
+      { id: 46, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/6.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Travel Diaries', title: 'Horizons & Memories', aspect: 'aspect-[4/3]', caption: 'Exploring new places and creating lifelong stories.' },
+      { id: 47, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/7.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Milestone', title: 'Proud & Shining Moments', aspect: 'aspect-[3/4]', caption: 'Every achievement celebrated with Maa & Papa’s blessings.' },
+      { id: 48, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/8.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Golden Hour', title: 'Sunlit Elegance', aspect: 'aspect-[4/5]', caption: 'Warm late-afternoon light framing a timeless portrait.' },
+      { id: 49, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/9.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Silver Jubilee', title: 'Celebrating Maa & Papa’s 25th', aspect: 'aspect-[4/3]', caption: 'Toasting to twenty-five years of Maa & Papa’s love.' },
+      { id: 50, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/10.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • 26th Edition', title: 'Forever Family', aspect: 'aspect-[3/4]', caption: 'Celebrating 26 years of togetherness with endless love.' },
+      { id: 51, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/11.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Portrait', title: 'Joyful Family Moments', aspect: 'aspect-[4/5]', caption: 'A treasured family moment captured with warmth and affection.' },
+      { id: 52, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/12.jpeg', category: 'Kumkum (Sister)', chapter: 'Kumkum • Memories', title: 'A Smile to Remember', aspect: 'aspect-[3/4]', caption: 'A bright, memorable portrait filled with sisterly love.' },
+      { id: 53, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/13.JPG', category: 'Kumkum (Sister)', chapter: 'Kumkum • Memories', title: 'Cherished Togetherness', aspect: 'aspect-[4/3]', caption: 'A beautiful family memory shared with joy.' },
+      { id: 54, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/14.JPG', category: 'Kumkum (Sister)', chapter: 'Kumkum • Celebration', title: 'Celebrating Family', aspect: 'aspect-[1/1]', caption: 'A special moment from Kumkum’s celebration-filled journey.' },
+      { id: 55, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/15.JPG', category: 'Kumkum (Sister)', chapter: 'Kumkum • Portrait', title: 'Grace & Happiness', aspect: 'aspect-[4/5]', caption: 'A portrait of Kumkum’s grace, happiness, and warmth.' },
+      { id: 56, slide: 'kumkum', type: 'image', src: 'Assests/Kumkum/16.JPG', category: 'Kumkum (Sister)', chapter: 'Kumkum • Forever Family', title: 'Together, Always', aspect: 'aspect-[3/4]', caption: 'A final cherished moment celebrating Kumkum and family.' },
+
+      // ===================================================================
+      // SLIDE 03: VIDEOS & CINEMA REELS (6 Videos: video-01.mp4 .. 06.mp4)
+      // ===================================================================
+      
+      {
+        id: 27,
+        slide: 'videos',
+        type: 'video',
+        src: 'Assests/Vedio/Movie 25.mp4',
+        poster: 'Assests/MaaPapa/7.JPG',
+        category: 'Videos & Cinema',
+        chapter: 'Movie 25 • Family Montage',
+        title: 'Through the Decades: 2000–2026',
+        duration: '33:22',
+        aspect: 'aspect-[16/10]',
+        caption: 'Twenty-six years of home videos, festivals, and candid laughter.'
+      },
+    ];
+  </script>
+
+  <!-- =====================================================================
+       SECTION 3: js/app.js
+       (Top Navbar Dashboard Slide Router, Masonry Renderer, Lightbox & Wishes)
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------------------
+         1. GOLD DUST PARTICLE DRIFT IN HERO SECTION
+         ------------------------------------------------------------------- */
+      const initGoldDust = () => {
+        const canvas = document.getElementById('gold-dust-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        const particles = Array.from({ length: 58 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.1 + 0.6,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -Math.random() * 0.35 - 0.12,
+          alpha: Math.random() * 0.65 + 0.2,
+          pulse: Math.random() * Math.PI * 2
+        }));
+
+        const resize = () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', resize);
+
+        const render = () => {
+          ctx.clearRect(0, 0, width, height);
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.pulse += 0.025;
+
+            if (p.y < -10) {
+              p.y = height + 10;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(243, 229, 171, ${currentAlpha.toFixed(3)})`;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#D4AF37';
+            ctx.fill();
+          }
+          requestAnimationFrame(render);
+        };
+        render();
+      };
+      initGoldDust();
+
+      /* -------------------------------------------------------------------
+         2. SUBTLE GOLD PETAL CONFETTI BURST
+         ------------------------------------------------------------------- */
+      const fireGoldPetals = () => {
+        if (typeof confetti !== 'function') return;
+        const colors = ['#D4AF37', '#F3E5AB', '#8B1E24', '#FAF6F0'];
+        confetti({
+          particleCount: 55,
+          spread: 75,
+          origin: { y: 0.62 },
+          colors,
+          shapes: ['circle'],
+          scalar: 0.9,
+          gravity: 0.65,
+          ticks: 240
+        });
+      };
+
+      setTimeout(fireGoldPetals, 900);
+      document.getElementById('celebrate-btn')?.addEventListener('click', fireGoldPetals);
+
+      /* -------------------------------------------------------------------
+         3. GSAP + SCROLLTRIGGER CHOREOGRAPHY
+         ------------------------------------------------------------------- */
+      const initAnimations = () => {
+        if (typeof gsap === 'undefined') return;
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+        }
+
+        const heroStaggers = document.querySelectorAll('.hero-stagger');
+        if (heroStaggers.length) {
+          gsap.from(heroStaggers, {
+            y: 28,
+            opacity: 0,
+            duration: 1.15,
+            stagger: 0.14,
+            ease: 'power3.out',
+            clearProps: 'transform'
+          });
+        }
+
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.utils.toArray('.reveal-section').forEach((el) => {
+            if (!(el instanceof Element)) return;
+            gsap.from(el, {
+              y: 30,
+              opacity: 0,
+              duration: 0.95,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 85%',
+                once: true
+              }
+            });
+          });
+
+          gsap.utils.toArray('.milestone-item').forEach((item) => {
+            if (!(item instanceof Element)) return;
+            gsap.from(item, {
+              y: 36,
+              opacity: 0,
+              duration: 0.9,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top 84%',
+                once: true
+              }
+            });
+          });
+        }
+      };
+      initAnimations();
+
+      /* -------------------------------------------------------------------
+         4. AMBIENT BACKGROUND MUSIC PLAYER
+         ------------------------------------------------------------------- */
+      const audioEl = document.getElementById('bg-music-audio');
+      const musicBtn = document.getElementById('music-toggle-btn');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const soundBars = document.getElementById('soundwave-bars');
+      const statusLabel = document.getElementById('music-status-label');
+
+      let isPlaying = false;
+      let audioCtx = null;
+      let synthInterval = null;
+
+      const startAmbientSynth = () => {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00];
+        let step = 0;
+
+        const playGentleNote = () => {
+          if (!isPlaying || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          step++;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.8);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 3.5);
+        };
+
+        playGentleNote();
+        synthInterval = setInterval(playGentleNote, 2600);
+      };
+
+      const stopAmbientSynth = () => {
+        if (synthInterval) {
+          clearInterval(synthInterval);
+          synthInterval = null;
+        }
+      };
+
+      const setPlayerVisualState = (playing) => {
+        isPlaying = playing;
+        if (playing) {
+          vinylDisc.classList.remove('vinyl-paused');
+          vinylDisc.classList.add('vinyl-spinning');
+          soundBars.classList.add('playing');
+          statusLabel.textContent = 'Playing Theme';
+        } else {
+          vinylDisc.classList.remove('vinyl-spinning');
+          vinylDisc.classList.add('vinyl-paused');
+          soundBars.classList.remove('playing');
+          statusLabel.textContent = 'Play Theme';
+        }
+      };
+
+      musicBtn?.addEventListener('click', async () => {
+        if (!isPlaying) {
+          try {
+            await audioEl.play();
+            setPlayerVisualState(true);
+          } catch (err) {
+            setPlayerVisualState(true);
+            startAmbientSynth();
+          }
+        } else {
+          audioEl.pause();
+          stopAmbientSynth();
+          setPlayerVisualState(false);
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         5. DEDICATED SLIDE DASHBOARD ROUTER & GALLERY RENDERER
+         ------------------------------------------------------------------- */
+      const viewHome = document.getElementById('view-home');
+      const viewSlideStage = document.getElementById('view-slide-stage');
+      const slideMasonryGrid = document.getElementById('slide-masonry-grid');
+
+      const slideBadgeNumber = document.getElementById('slide-badge-number');
+      const slideBadgeCount = document.getElementById('slide-badge-count');
+      const slideMainTitle = document.getElementById('slide-main-title');
+      const slideScriptSubtitle = document.getElementById('slide-script-subtitle');
+      const slideDescription = document.getElementById('slide-description');
+      const slideFolderHint = document.getElementById('slide-folder-hint');
+
+      const prevSlideBtn = document.getElementById('prev-slide-btn');
+      const nextSlideBtn = document.getElementById('next-slide-btn');
+      const prevSlideLabel = document.getElementById('prev-slide-label');
+      const nextSlideLabel = document.getElementById('next-slide-label');
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      let activeRoute = 'home';
+      let currentSlideItems = [];
+
+      // Mobile Drawer Toggle
+      const closeMobileDrawer = () => {
+        if (!mobileNavDrawer) return;
+        mobileNavDrawer.classList.add('hidden');
+        menuIconOpen?.classList.remove('hidden');
+        menuIconClose?.classList.add('hidden');
+        mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      };
+
+      mobileMenuBtn?.addEventListener('click', () => {
+        const isHidden = mobileNavDrawer.classList.contains('hidden');
+        if (isHidden) {
+          mobileNavDrawer.classList.remove('hidden');
+          menuIconOpen?.classList.add('hidden');
+          menuIconClose?.classList.remove('hidden');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+        } else {
+          closeMobileDrawer();
+        }
+      });
+
+      // IntersectionObserver for lazy image loading
+      const mediaObserver =
+        typeof IntersectionObserver !== 'undefined'
+          ? new IntersectionObserver(
+              (entries, observer) => {
+                entries.forEach((entry) => {
+                  if (!entry.isIntersecting) return;
+                  const img = entry.target;
+                  if (img instanceof HTMLImageElement && img.dataset.src) {
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                  }
+                  if (img instanceof Element) {
+                    observer.unobserve(img);
+                  }
+                });
+              },
+              { rootMargin: '250px 0px', threshold: 0.05 }
+            )
+          : null;
+
+      const createFallbackMarkup = (item, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const isVideo = item.type === 'video';
+        return `
+          <div class="heirloom-fallback">
+            <svg class="w-10 h-10 text-[#D4AF37]/55 mb-2.5" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="24" cy="24" r="20" stroke-dasharray="3 3" />
+              <circle cx="24" cy="24" r="15" />
+              ${isVideo ? '<polygon points="21,18 31,24 21,30" fill="currentColor" />' : '<path d="M24 14L26.5 21.5L34 24L26.5 26.5L24 34L21.5 26.5L14 24L21.5 21.5Z" />'}
+            </svg>
+            <span class="font-cinzel text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase mb-1">
+              ${isVideo ? `Video #${num}` : `Photo #${num}`}
+            </span>
+            <p class="font-cormorant italic text-base text-[#FAF6F0]/90 line-clamp-2 px-2">${item.title}</p>
+            <span class="mt-2 text-[9px] font-jakarta text-[#FAF6F0]/55 tracking-wider">${item.src}</span>
+          </div>
+        `;
+      };
+
+      const renderSlideGallery = (slideKey) => {
+        const meta = SLIDE_CONFIG[slideKey];
+        if (!meta) return;
+
+        currentSlideItems = MEDIA_ARCHIVE.filter((item) => item.slide === slideKey);
+
+        // Update Slide Banner Header
+        slideBadgeNumber.textContent = `SLIDE 0${meta.order} / 03`;
+        slideBadgeCount.textContent = slideKey === 'videos'
+          ? `${currentSlideItems.length} Cinema Reels`
+          : `${currentSlideItems.length} Photographs`;
+        slideMainTitle.textContent = meta.title;
+        slideScriptSubtitle.textContent = meta.scriptSubtitle;
+        slideDescription.textContent = meta.description;
+        slideFolderHint.textContent = meta.folderHint;
+
+        // Update Bottom Sequential Prev / Next Slide Buttons across Home & Story -> Maa & Papa -> Kumkum -> Videos -> Home
+        const currentIdx = ROUTE_SEQUENCE.indexOf(slideKey);
+        const prevKey = ROUTE_SEQUENCE[(currentIdx - 1 + ROUTE_SEQUENCE.length) % ROUTE_SEQUENCE.length];
+        const nextKey = ROUTE_SEQUENCE[(currentIdx + 1) % ROUTE_SEQUENCE.length];
+
+        prevSlideLabel.textContent = `Prev: ${ROUTE_LABELS[prevKey]}`;
+        nextSlideLabel.textContent = `Next: ${ROUTE_LABELS[nextKey]}`;
+
+        prevSlideBtn.onclick = () => navigateToRoute(prevKey);
+        nextSlideBtn.onclick = () => navigateToRoute(nextKey);
+
+        // Render Masonry Cards for this Slide
+        slideMasonryGrid.innerHTML = '';
+
+        currentSlideItems.forEach((item, index) => {
+          const card = document.createElement('article');
+          card.className = 'masonry-item group';
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Open ${item.title}`);
+
+          const imgSrc = item.type === 'video' ? item.poster : item.src;
+
+          card.innerHTML = `
+            <div class="masonry-media-wrap ${item.aspect} skeleton-shimmer">
+              ${createFallbackMarkup(item, index)}
+              <img
+                data-src="${imgSrc}"
+                alt="${item.title}"
+                loading="lazy"
+                decoding="async"
+                class="relative z-10 opacity-0 transition-opacity duration-700"
+                onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton-shimmer');"
+                onerror="this.style.display='none'; this.parentElement.classList.remove('skeleton-shimmer');"
+              />
+
+              <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#0F0A0D] via-[#0F0A0D]/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+
+              ${
+                item.type === 'video'
+                  ? `
+                <div class="absolute inset-0 z-30 flex items-center justify-center">
+                  <div class="video-pulse relative w-14 h-14 rounded-full bg-[#8B1E24]/90 border border-[#F3E5AB] flex items-center justify-center text-[#F3E5AB] shadow-2xl group-hover:scale-110 transition-transform">
+                    <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="6,4 20,12 6,20" />
+                    </svg>
+                  </div>
+                </div>
+                <span class="absolute top-3 right-3 z-30 px-2.5 py-1 rounded-full bg-[#0F0A0D]/85 border border-[#D4AF37]/40 font-cinzel text-[10px] tracking-[0.15em] text-[#F3E5AB]">
+                  ${item.duration || 'VIDEO'}
+                </span>
+              `
+                  : `
+                <span class="absolute top-3 right-3 z-30 opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-full bg-[#0F0A0D]/80 border border-[#D4AF37]/40 font-cinzel text-[9px] tracking-[0.18em] text-[#F3E5AB] uppercase">
+                  Expand
+                </span>
+              `
+              }
+
+              <div class="absolute bottom-0 inset-x-0 z-30 p-4 sm:p-5">
+                <span class="block font-cinzel text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase mb-1">
+                  ${item.chapter}
+                </span>
+                <h3 class="font-cormorant text-xl sm:text-2xl text-[#FAF6F0] leading-snug">
+                  ${item.title}
+                </h3>
+              </div>
+            </div>
+          `;
+
+          const lazyImg = card.querySelector('img[data-src]');
+          if (lazyImg instanceof HTMLImageElement) {
+            if (mediaObserver) {
+              mediaObserver.observe(lazyImg);
+            } else if (lazyImg.dataset.src) {
+              lazyImg.src = lazyImg.dataset.src;
+              lazyImg.removeAttribute('data-src');
+            }
+          }
+
+          const openHandler = () => openLightbox(index);
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+
+          slideMasonryGrid.appendChild(card);
+        });
+      };
+
+      // Update active state across Desktop Navbar & Mobile Drawer
+      const syncNavbarActiveState = (routeKey) => {
+        document.querySelectorAll('.dashboard-nav-link').forEach((link) => {
+          link.classList.toggle('active', link.dataset.route === routeKey);
+        });
+
+        document.querySelectorAll('.mobile-nav-item').forEach((item) => {
+          const isMatch = item.dataset.route === routeKey;
+          item.classList.toggle('border-[#D4AF37]/50', isMatch);
+          item.classList.toggle('bg-[#8B1E24]/30', isMatch);
+          item.classList.toggle('text-[#F3E5AB]', isMatch);
+        });
+      };
+
+      // Switch Views smoothly when top navbar link is clicked
+      const navigateToRoute = (rawRoute, updateHash = true) => {
+        const routeKey = SLIDE_CONFIG[rawRoute] ? rawRoute : 'home';
+        activeRoute = routeKey;
+        closeMobileDrawer();
+        syncNavbarActiveState(routeKey);
+
+        if (updateHash && window.location.hash !== `#${routeKey}`) {
+          history.pushState(null, '', `#${routeKey}`);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (routeKey === 'home') {
+          viewSlideStage.classList.remove('active-view');
+          viewHome.classList.add('active-view');
+          if (typeof gsap !== 'undefined') {
+            gsap.fromTo(viewHome, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' });
+          }
+        } else {
+          renderSlideGallery(routeKey);
+          viewHome.classList.remove('active-view');
+          viewSlideStage.classList.add('active-view');
+          if (typeof gsap !== 'undefined') {
+            gsap.fromTo(viewSlideStage, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' });
+          }
+        }
+      };
+
+      // Attach click handlers to all navbar & directory slide links
+      document.querySelectorAll('.nav-route-trigger').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetRoute = el.dataset.route || 'home';
+          navigateToRoute(targetRoute, true);
+        });
+      });
+
+      // Handle browser back/forward buttons or direct hash URLs (#maa-papa, #kumkum, etc.)
+      const handleHashChange = () => {
+        const hash = window.location.hash.replace('#', '').trim();
+        if (hash === 'chapters' || hash === 'blessings') {
+          navigateToRoute('home', false);
+          setTimeout(() => {
+            document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
+          }, 120);
+          return;
+        }
+        navigateToRoute(hash || 'home', false);
+      };
+
+      window.addEventListener('hashchange', handleHashChange);
+      handleHashChange();
+
+      /* -------------------------------------------------------------------
+         6. FULLSCREEN CINEMA LIGHTBOX (ZOOM, VIDEO PLAYBACK, KEYS, SWIPE)
+         ------------------------------------------------------------------- */
+      const lightbox = document.getElementById('cinema-lightbox');
+      const lbMediaContainer = document.getElementById('lb-media-container');
+      const lbCounter = document.getElementById('lb-counter');
+      const lbCategory = document.getElementById('lb-category');
+      const lbChapter = document.getElementById('lb-chapter');
+      const lbTitle = document.getElementById('lb-title');
+      const lbCaption = document.getElementById('lb-caption');
+      const lbZoomBtn = document.getElementById('lb-zoom-btn');
+      const lbCloseBtn = document.getElementById('lb-close-btn');
+      const lbPrevBtn = document.getElementById('lb-prev-btn');
+      const lbNextBtn = document.getElementById('lb-next-btn');
+
+      let activeLightboxIndex = 0;
+      let isZoomed = false;
+
+      const renderLightboxContent = (idx) => {
+        if (!currentSlideItems.length) return;
+        activeLightboxIndex = (idx + currentSlideItems.length) % currentSlideItems.length;
+        const item = currentSlideItems[activeLightboxIndex];
+        isZoomed = false;
+
+        lbCounter.textContent = `${String(activeLightboxIndex + 1).padStart(2, '0')} / ${String(currentSlideItems.length).padStart(2, '0')}`;
+        lbCategory.textContent = item.category;
+        lbChapter.textContent = item.chapter;
+        lbTitle.textContent = item.title;
+        lbCaption.textContent = item.caption;
+
+        lbMediaContainer.innerHTML = '';
+
+        if (item.type === 'video') {
+          lbZoomBtn.classList.add('hidden');
+          const videoWrap = document.createElement('div');
+          videoWrap.className = 'relative w-full max-w-4xl aspect-video rounded-2xl overflow-hidden border border-[#D4AF37]/45 bg-[#171115] shadow-2xl flex items-center justify-center';
+          videoWrap.innerHTML = `
+            <video
+              src="${item.src}"
+              poster="${item.poster}"
+              controls
+              playsinline
+              preload="metadata"
+              class="w-full h-full object-contain bg-black relative z-10"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            ></video>
+            <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#1F1419] to-[#0F0A0D]">
+              <div class="w-16 h-16 rounded-full border border-[#D4AF37]/50 flex items-center justify-center mb-4 text-[#D4AF37]">
+                <svg class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg>
+              </div>
+              <p class="font-cinzel text-xs tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Cinema Reel Ready</p>
+              <h4 class="font-cormorant text-2xl sm:text-3xl text-[#FAF6F0] mb-2">${item.title}</h4>
+              <p class="font-jakarta text-xs text-[#FAF6F0]/65 max-w-md">Drop your MP4 file into VS Code at <code class="text-[#F3E5AB]">${item.src}</code> to play it here.</p>
+            </div>
+          `;
+          lbMediaContainer.appendChild(videoWrap);
+          const videoElement = videoWrap.querySelector('video');
+          if (videoElement) {
+            videoElement.muted = false;
+            videoElement.volume = 1;
+          }
+        } else {
+          lbZoomBtn.classList.remove('hidden');
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'relative flex items-center justify-center max-h-[68vh] max-w-full overflow-hidden rounded-xl';
+
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.title;
+          img.className = 'max-h-[68vh] max-w-full w-auto h-auto object-contain rounded-xl border border-[#D4AF37]/35 shadow-2xl transition-transform duration-500 cursor-zoom-in';
+
+          img.addEventListener('click', () => {
+            isZoomed = !isZoomed;
+            img.classList.toggle('lightbox-zoomed', isZoomed);
+          });
+
+          img.onerror = () => {
+            img.style.display = 'none';
+            const fallbackBox = document.createElement('div');
+            fallbackBox.className = 'w-[320px] sm:w-[460px] h-[380px] sm:h-[460px] rounded-2xl ornate-frame bg-gradient-to-br from-[#23151B] to-[#0F0A0D] flex flex-col items-center justify-center p-8 text-center shadow-2xl';
+            fallbackBox.innerHTML = `
+              <span class="font-cinzel text-xs tracking-[0.26em] text-[#D4AF37] uppercase mb-3">${item.category}</span>
+              <h4 class="font-cormorant text-3xl text-[#FAF6F0] mb-3">${item.title}</h4>
+              <p class="font-cormorant italic text-lg text-[#F3E5AB]/85 mb-5">“${item.caption}”</p>
+              <span class="px-3 py-1.5 rounded-full bg-[#171115] border border-[#D4AF37]/30 font-jakarta text-[11px] text-[#FAF6F0]/70">
+                Add photo in VS Code at: <strong class="text-[#F3E5AB]">${item.src}</strong>
+              </span>
+            `;
+            imgWrap.appendChild(fallbackBox);
+          };
+
+          imgWrap.appendChild(img);
+          lbMediaContainer.appendChild(imgWrap);
+        }
+      };
+
+      const openLightbox = (index) => {
+        renderLightboxContent(index);
+        lightbox.classList.remove('hidden-modal');
+        lightbox.classList.add('visible-modal');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeLightbox = () => {
+        const activeVideo = lbMediaContainer.querySelector('video');
+        if (activeVideo) activeVideo.pause();
+
+        lightbox.classList.remove('visible-modal');
+        lightbox.classList.add('hidden-modal');
+        document.body.style.overflow = '';
+      };
+
+      lbCloseBtn?.addEventListener('click', closeLightbox);
+      lbPrevBtn?.addEventListener('click', () => renderLightboxContent(activeLightboxIndex - 1));
+      lbNextBtn?.addEventListener('click', () => renderLightboxContent(activeLightboxIndex + 1));
+
+      lbZoomBtn?.addEventListener('click', () => {
+        const img = lbMediaContainer.querySelector('img');
+        if (!img) return;
+        isZoomed = !isZoomed;
+        img.classList.toggle('lightbox-zoomed', isZoomed);
+      });
+
+      lightbox?.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target === document.getElementById('lb-stage')) {
+          closeLightbox();
+        }
+      });
+
+      // Keyboard navigation (Lightbox or Slide Stage)
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('visible-modal')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') renderLightboxContent(activeLightboxIndex - 1);
+          if (e.key === 'ArrowRight') renderLightboxContent(activeLightboxIndex + 1);
+          return;
+        }
+
+        // Allow Left/Right arrow keys to switch slides when viewing any slide
+        if (activeRoute !== 'home' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+          const idx = ROUTE_SEQUENCE.indexOf(activeRoute);
+          if (e.key === 'ArrowLeft') {
+            navigateToRoute(ROUTE_SEQUENCE[(idx - 1 + ROUTE_SEQUENCE.length) % ROUTE_SEQUENCE.length]);
+          } else if (e.key === 'ArrowRight') {
+            navigateToRoute(ROUTE_SEQUENCE[(idx + 1) % ROUTE_SEQUENCE.length]);
+          }
+        }
+      });
+
+      let touchStartX = 0;
+      lightbox?.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      lightbox?.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) renderLightboxContent(activeLightboxIndex - 1);
+          else renderLightboxContent(activeLightboxIndex + 1);
+        }
+      }, { passive: true });
+
+      /* -------------------------------------------------------------------
+         7. INTERACTIVE FAMILY WISHES & TRIBUTE WALL (LOCALSTORAGE PERSISTED)
+         ------------------------------------------------------------------- */
+      const STORAGE_KEY = 'maa_papa_26_blessings_v2';
+
+      const defaultBlessings = [
+        {
+          name: 'Kumkum & Family',
+          relation: 'With Endless Love',
+          message: 'माँ और पापा, शादी की 26वीं सालगिरह की हार्दिक शुभकामनाएँ! आप दोनों का एक-दूसरे के प्रति प्रेम, सम्मान और समर्पण हमारे जीवन की सबसे बड़ी प्रेरणा और अनमोल उपहार है।'
+        },
+        {
+          name: 'Dada, Dadi, Nana & Nani',
+          relation: 'With Eternal Blessings',
+          message: 'ईश्वर आप दोनों की इस पावन जोड़ी को सदैव उत्तम स्वास्थ्य, सुख-शांति और अनंत खुशियों का आशीर्वाद दें। आपने हर पारिवारिक संस्कार को बड़ी गरिमा से निभाया है।'
+        },
+        {
+          name: 'The Extended Family',
+          relation: 'Brothers, Sisters & Cousins',
+          message: 'स्नेह, आत्मीयता और अविस्मरणीय उत्सवों के 26 गौरवशाली वर्ष! आपका घर हमेशा वह केंद्र रहा है जहाँ हर किसी को अपनापन और प्यार मिलता है।'
+        },
+        {
+          name: 'Lifelong Friends',
+          relation: '26 Years of Memories',
+          message: 'वर्ष 2000 के उस शुभ विवाह से लेकर आज तक, आप दोनों का साथ हर किसी के लिए एक मिसाल है। आने वाले वर्षों में भी आपकी यह यात्रा यूँ ही खुशहाल बनी रहे!'
+        }
+      ];
+
+      const loadBlessings = () => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {
+          console.warn('Could not read localStorage:', e);
+        }
+        return defaultBlessings;
+      };
+
+      const saveBlessings = (list) => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          console.warn('Could not write localStorage:', e);
+        }
+      };
+
+      let blessingsList = loadBlessings();
+      const tributeWall = document.getElementById('tribute-wall');
+
+      const escapeHTML = (str) =>
+        str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      const renderTributeWall = () => {
+        if (!tributeWall) return;
+        tributeWall.innerHTML = blessingsList
+          .map(
+            (item) => `
+            <article class="tribute-card rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[#D4AF37] text-lg font-serif">“</span>
+                  <span class="font-cinzel text-[9px] tracking-[0.22em] uppercase text-[#D4AF37]/75">26th Keepsake</span>
+                </div>
+                <p class="font-hindi text-base sm:text-lg text-[#FAF6F0]/90 leading-relaxed mb-5">
+                  ${escapeHTML(item.message)}
+                </p>
+              </div>
+              <div>
+                <div class="h-[1px] w-full bg-gradient-to-r from-[#D4AF37]/40 via-[#D4AF37]/15 to-transparent mb-3"></div>
+                <div class="font-cinzel text-xs tracking-[0.16em] text-[#F3E5AB] uppercase">${escapeHTML(item.name)}</div>
+                ${item.relation ? `<div class="font-jakarta text-[11px] text-[#FAF6F0]/60 mt-0.5">${escapeHTML(item.relation)}</div>` : ''}
+              </div>
+            </article>
+          `
+          )
+          .join('');
+      };
+
+      renderTributeWall();
+
+      const blessingForm = document.getElementById('blessing-form');
+      const blessingToast = document.getElementById('blessing-toast');
+
+      blessingForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('sender-name');
+        const relationInput = document.getElementById('sender-relation');
+        const messageInput = document.getElementById('sender-message');
+
+        const name = nameInput.value.trim();
+        const relation = relationInput.value.trim() || 'With Love & Blessings';
+        const message = messageInput.value.trim();
+
+        if (!name || !message) return;
+
+        blessingsList.unshift({ name, relation, message });
+        saveBlessings(blessingsList);
+        renderTributeWall();
+
+        blessingForm.reset();
+        blessingToast.classList.remove('hidden');
+        fireGoldPetals();
+
+        setTimeout(() => {
+          blessingToast.classList.add('hidden');
+        }, 4500);
+      });
+    });
+  </script>
+</body>
+</html>
